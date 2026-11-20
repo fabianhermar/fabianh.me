@@ -13,7 +13,11 @@ import mdx from '@astrojs/mdx';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://fabianh.me',
-    output: 'server',
+    output: 'static',
+
+    security: {
+        checkOrigin: true,
+    },
 
     adapter: vercel({
         webAnalytics: { enabled: true },
@@ -23,9 +27,8 @@ export default defineConfig({
         schema: {
             IPINFO_API_KEY: envField.string({ context: 'server', access: 'secret' }),
             OPENWEATHER_API_KEY: envField.string({ context: 'server', access: 'secret' }),
-            RESEND_API_KEY: envField.string({ context: 'client', access: 'public', includes: 're_' }),
-            AUTH_TOKEN: envField.string({ context: 'client', access: 'public' }),
-            SITE_KEY: envField.string({ context: 'server', access: 'public' }),
+            RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', includes: 're_' }),
+            SITE_KEY: envField.string({ context: 'server', access: 'public', optional: true }),
         },
         validateSecrets: true,
     },

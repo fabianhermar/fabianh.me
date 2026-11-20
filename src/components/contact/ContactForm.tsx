@@ -1,6 +1,3 @@
-import EmailTemplate from '@/components/contact/EmailComponent'
-import { render } from '@react-email/render'
-import { AUTH_TOKEN } from 'astro:env/client'
 import { sileo, Toaster } from 'sileo'
 import React, { useRef, useState } from 'react'
 import { getI18N } from '@/i18n'
@@ -30,23 +27,23 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 	const validateField = (field: keyof FieldErrors, value: string): string | undefined => {
 		const trimmed = value.trim()
 		if (field === 'name') {
-			if (trimmed.length < 2) {
-				return tForm.errors?.name || 'Por favor ingresa tu nombre (mínimo 2 caracteres).'
+			if (trimmed.length < 2 || trimmed.length > 100) {
+				return tForm.errors?.name || 'Por favor ingresa tu nombre (entre 2 y 100 caracteres).'
 			}
 		}
 		if (field === 'email') {
-			if (!EMAIL_REGEX.test(trimmed)) {
+			if (trimmed.length > 254 || !EMAIL_REGEX.test(trimmed)) {
 				return tForm.errors?.email || 'Ingresa un correo electrónico válido.'
 			}
 		}
 		if (field === 'subject') {
-			if (trimmed.length < 3) {
-				return tForm.errors?.subject || 'Indica un asunto breve (mínimo 3 caracteres).'
+			if (trimmed.length < 3 || trimmed.length > 150) {
+				return tForm.errors?.subject || 'Indica un asunto breve (entre 3 y 150 caracteres).'
 			}
 		}
 		if (field === 'message') {
-			if (trimmed.length < 10) {
-				return tForm.errors?.message || 'Escribe un mensaje con al menos 10 caracteres.'
+			if (trimmed.length < 10 || trimmed.length > 3000) {
+				return tForm.errors?.message || 'Escribe un mensaje entre 10 y 3000 caracteres.'
 			}
 		}
 		return undefined
@@ -93,6 +90,7 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 		const rawEmail = String(formData.get('email') || '')
 		const rawSubject = String(formData.get('subject') || '')
 		const rawMessage = String(formData.get('message') || '')
+		const honeypot = String(formData.get('website') || '')
 
 		const newErrors: FieldErrors = {
 			name: validateField('name', rawName),
@@ -118,44 +116,22 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 		setSubmitStatus('loading')
 
 		try {
-			const finalHTML = await render(
-				<EmailTemplate
-					userFirstname={rawName.trim()}
-					message={rawMessage.trim()}
-					email={rawEmail.trim()}
-				/>,
-				{
-					pretty: true,
-				}
-			)
-
-			const finalText = await render(
-				<EmailTemplate
-					userFirstname={rawName.trim()}
-					message={rawMessage.trim()}
-					email={rawEmail.trim()}
-				/>,
-				{
-					plainText: true,
-				}
-			)
-
 			const promise = fetch('/api/sendEmail.json', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
-					Authorization: `Bearer ${AUTH_TOKEN}`,
 				},
 				body: JSON.stringify({
-					from: 'hi@fabianh.me',
-					to: 'ctofabian@gmail.com',
+					name: rawName.trim(),
+					email: rawEmail.trim(),
 					subject: rawSubject.trim(),
-					html: finalHTML,
-					text: finalText,
+					message: rawMessage.trim(),
+					website: honeypot,
 				}),
-			}).then((res) => {
+			}).then(async (res) => {
 				if (!res.ok) {
-					throw new Error('Network response was not ok')
+					const errPayload = await res.json().catch(() => ({}))
+					throw new Error(errPayload.error || `HTTP ${res.status}`)
 				}
 				return res.json()
 			})
@@ -216,6 +192,18 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 				className='space-y-5'
 				aria-busy={isSubmitting}
 			>
+				{/* Honeypot anti-bot field (hidden from real users) */}
+				<div className='sr-only' aria-hidden='true'>
+					<label htmlFor='website'>Website</label>
+					<input
+						id='website'
+						name='website'
+						type='text'
+						tabIndex={-1}
+						autoComplete='off'
+					/>
+				</div>
+
 				<div className='grid grid-cols-1 gap-5 sm:grid-cols-2'>
 					{/* Nombre */}
 					<div>
@@ -231,6 +219,7 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 							type='text'
 							autoComplete='name'
 							required
+							maxLength={100}
 							disabled={isSubmitting}
 							onBlur={handleBlur}
 							onChange={handleChange}
@@ -268,6 +257,7 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 							type='email'
 							autoComplete='email'
 							required
+							maxLength={254}
 							disabled={isSubmitting}
 							onBlur={handleBlur}
 							onChange={handleChange}
@@ -305,6 +295,7 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 						name='subject'
 						type='text'
 						required
+						maxLength={150}
 						disabled={isSubmitting}
 						onBlur={handleBlur}
 						onChange={handleChange}
@@ -341,6 +332,7 @@ function ContactForm({ currentLocale }: ContactFormProps) {
 						name='message'
 						rows={5}
 						required
+						maxLength={3000}
 						disabled={isSubmitting}
 						onBlur={handleBlur}
 						onChange={handleChange}

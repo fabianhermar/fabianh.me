@@ -5,8 +5,7 @@ interface ImportMetaEnv {
 	readonly IPINFO_API_KEY: string
 	readonly OPENWEATHER_API_KEY: string
 	readonly RESEND_API_KEY: string
-	readonly AUTH_TOKEN: string
-	readonly SITE_KEY: string
+	readonly SITE_KEY?: string
 }
 
 interface ImportMeta {
