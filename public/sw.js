@@ -1,25 +1,21 @@
-const CACHE_NAME = 'image-cache-v1'
-
-const IMAGE_REGEX = /\.(?:png|jpg|jpeg|svg|gif|webp|avif)$/
+const CACHE_NAME = 'image-cache-v2'
+const IMAGE_REGEX = /\.(?:png|jpg|jpeg|svg|gif|webp|avif)$/i
 
 self.addEventListener('install', (event) => {
-	// console.log('[SW] Instalado')
-	event.waitUntil(self.skipWaiting()) // Salta la espera
+	event.waitUntil(self.skipWaiting())
 })
 
 self.addEventListener('activate', (event) => {
-	// console.log('[SW] Activado')
 	event.waitUntil(
-		caches.keys().then((cacheNames) => {
-			return Promise.all(
+		caches.keys().then((cacheNames) =>
+			Promise.all(
 				cacheNames.map((cacheName) => {
 					if (cacheName !== CACHE_NAME) {
-						console.log(`[SW] Eliminando caché antiguo: ${cacheName}`)
 						return caches.delete(cacheName)
 					}
 				})
 			)
-		})
+		)
 	)
 	self.clients.claim()
 })
@@ -27,22 +23,38 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
 	const { request } = event
 
-	if (request.url.match(IMAGE_REGEX)) {
-		event.respondWith(
-			caches.open(CACHE_NAME).then((cache) => {
-				return cache.match(request).then((cachedResponse) => {
-					if (cachedResponse) {
-						// console.log(`[SW] Sirviendo desde caché: ${request.url}`)
-						return cachedResponse // Devuelve la imagen desde el caché
-					}
+	// Only cache GET requests from same origin matching image extensions
+	if (request.method !== 'GET') return
 
-					// console.log(`[SW] Descargando y almacenando: ${request.url}`)
-					return fetch(request).then((networkResponse) => {
+	let url
+	try {
+		url = new URL(request.url)
+	} catch {
+		return
+	}
+
+	if (url.origin !== self.location.origin) return
+	if (!IMAGE_REGEX.test(url.pathname)) return
+
+	event.respondWith(
+		caches.open(CACHE_NAME).then((cache) =>
+			cache.match(request).then((cachedResponse) => {
+				if (cachedResponse) {
+					return cachedResponse
+				}
+
+				return fetch(request).then((networkResponse) => {
+					// Only cache valid, successful basic/cors responses
+					if (
+						networkResponse &&
+						networkResponse.ok &&
+						(networkResponse.type === 'basic' || networkResponse.type === 'cors')
+					) {
 						cache.put(request, networkResponse.clone())
-						return networkResponse
-					})
+					}
+					return networkResponse
 				})
 			})
 		)
-	}
+	)
 })
