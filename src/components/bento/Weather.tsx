@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import type { WeatherData } from '@/types/weather'
-import { getWeatherIcon } from '@/pages/api/getWeatherIcon'
+import { getWeatherIcon } from '@/helpers/getWeatherIcon'
 import { getI18N } from '@/i18n'
 
 interface WeatherProps {

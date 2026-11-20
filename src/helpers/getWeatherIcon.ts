@@ -1,11 +1,11 @@
 import type { WeatherData } from '@/types/weather'
 
 export const getWeatherIcon = (weather: WeatherData, currentTime: number): string => {
-	if (!weather) return ''
+	if (!weather || !weather.weather?.[0]) return ''
 
 	const isDaytime = currentTime >= 6 && currentTime < 18
 	const condition = weather.weather[0].main.toLowerCase()
-	const clouds = weather.clouds.all
+	const clouds = weather.clouds?.all ?? 0
 
 	switch (condition) {
 		case 'clear':
