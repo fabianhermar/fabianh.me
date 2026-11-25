@@ -1,15 +1,17 @@
 ---
 title: "ClearCut Studio"
-subtitle: "Edita imágenes con IA"
-date: 2026-06-01
+subtitle: "Suite local-first de edición de imágenes WASM y estudio IA BYOK"
+date: 2026-11-19
 lang: "es"
 image: "/projects/ClearCutStudio.avif"
-description: "Aplicación web impulsada por IA para eliminar fondos de imágenes al instante y optimizar su peso a formatos modernos como WebP y AVIF."
-description2: "El proyecto se desarrollo utilizando NextJS, TypeScript y Google Antigravity. Fue un proyecto que me permitió aprender a integrar modelos de inteligencia artificial en aplicaciones web, así como también a optimizar el rendimiento y la experiencia del usuario al trabajar con imágenes de alta calidad."
+description: "Suite creativa 100% local en el navegador (PWA) con 7 herramientas de edición de imágenes vía WebAssembly, inferencia ONNX offline y estudio generativo IA multi-proveedor BYOK con Google Drive."
+description2: "Desarrollada con Next.js 16, React 19, TypeScript, WebAssembly y Serwist PWA, integrando recorte de fondos con IA local, compresión AVIF/WebP/MozJPEG, limpieza EXIF, generación de favicons, extracción de gradientes, lienzo de proporciones y estudio IA BYOK con bóveda local."
 externalLink: "https://studio.fabianh.me"
-githubLink: "https://github.com/fabianhermar/clearcut-studio"
+githubLink: "https://github.com/FabianHermar/clearcut-studio"
 technologies:
-  - "NextJS"
+  - "Next.js 16"
   - "TypeScript"
-  - "Antigravity"
+  - "WebAssembly"
+  - "BYOK AI"
+  - "PWA"
 ---

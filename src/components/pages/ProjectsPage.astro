@@ -14,7 +14,7 @@ const projects = await getCollection('projects', ({ data }) => {
 })
 projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 
-const featuredTitles = ['ClearCut Studio', 'Boxode Website', 'Dune UI']
+const featuredTitles = ['ClearCut Studio', 'Boxode', 'DuneUI']
 const featuredProjects = projects
 	.filter((p) => featuredTitles.includes(p.data.title))
 	.sort((a, b) => featuredTitles.indexOf(a.data.title) - featuredTitles.indexOf(b.data.title))

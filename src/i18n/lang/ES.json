@@ -85,36 +85,36 @@
             },
             "project3": {
                 "title": "ClearCut Studio",
-                "subtitle": "Procesamiento y optimización de imágenes con IA",
+                "subtitle": "Suite local-first de edición de imágenes WASM y estudio IA BYOK",
                 "year": "2026",
-                "problem": "Remover fondos y comprimir imágenes para producción web suele requerir múltiples herramientas externas o flujos lentos que degradan la calidad visual.",
-                "decision": "Desarrollé una aplicación web en Next.js y TypeScript integrando modelos de IA para recorte automático de fondos y conversión directa a WebP y AVIF.",
-                "result": "Flujo unificado en el navegador que entrega activos listos para web en segundos sin servidores intermedios pesados. ~90% en reducción de peso / 100 usuarios activos.",
-                "description": "Aplicación web impulsada por IA para eliminar fondos de imágenes al instante y optimizar su peso a formatos modernos como WebP y AVIF.",
-                "description2": "Desarrollado con Next.js, TypeScript y Google Antigravity, priorizando rendimiento en cliente y experiencia de uso inmediata.",
-                "summary": "Aplicación web impulsada por IA para eliminar fondos de imágenes al instante y optimizar su peso a formatos modernos como WebP y AVIF."
+                "problem": "Editar imágenes, remover fondos, limpiar metadatos EXIF o generar activos con IA suele exigir subir archivos privados a la nube y pagar múltiples suscripciones.",
+                "decision": "Construí una PWA en Next.js 16 y TypeScript con WebAssembly, inferencia ONNX local y un estudio IA multi-proveedor BYOK (Gemini, OpenAI, FLUX) con bóveda local y sincronización con Google Drive.",
+                "result": "7 herramientas activas (recorte, optimizador AVIF/WebP/MozJPEG, IA BYOK, EXIF, favicons, gradientes y lienzo) con 0 KB subidos y hasta ~90% menos peso.",
+                "description": "Suite creativa 100% local en el navegador con 7 herramientas de imagen vía WebAssembly, inferencia ONNX offline y estudio generativo IA BYOK con Google Drive.",
+                "description2": "Desarrollada con Next.js 16, React 19, TypeScript, WebAssembly y arquitectura PWA, priorizando privacidad absoluta y rendimiento en cliente.",
+                "summary": "Suite creativa local-first con 7 herramientas de edición de imágenes vía WebAssembly y estudio IA multi-proveedor BYOK."
             },
             "project4": {
-                "title": "Boxode Website",
-                "subtitle": "Rediseño de identidad digital y plataforma web",
-                "year": "2024",
-                "problem": "El sitio anterior de Boxode carecía de jerarquía visual clara y no transmitía la solidez tecnológica ni el carácter moderno de la marca.",
-                "decision": "Rediseñé la arquitectura de información y la interfaz con Next.js, React, TypeScript y TailwindCSS bajo una dirección visual limpia con alto contraste.",
-                "result": "Plataforma en producción (boxode.org) con navegación fluida, carga rápida y una identidad digital coherente. ~20% en mejora de Lighthouse / 30% en tiempo de permanencia.",
-                "description": "Rediseño completo para Boxode, fusionando dirección de arte tecnológica con una estructura de navegación rápida e intuitiva.",
-                "description2": "Implementado con Next.js, React y TailwindCSS manteniendo consistencia visual y tiempos de respuesta óptimos.",
-                "summary": "Rediseño completo para Boxode, fusionando creatividad visual con una identidad tecnológica profesional y moderna."
+                "title": "Boxode",
+                "subtitle": "Boxode 3.0 · División open-source y ecosistema de herramientas",
+                "year": "2026",
+                "problem": "El sitio anterior de Boxode funcionaba como concepto de agencia, dejando dispersos y sin un hogar unificado los proyectos open-source y herramientas local-first.",
+                "decision": "Relancé Boxode 3.0 en Next.js 16, Three.js, Framer Motion y Tailwind CSS v4 como plataforma del ecosistema, con visuales 3D orbitales, escalado adaptativo de hardware y cabeceras estrictas de seguridad.",
+                "result": "Hub en producción (boxode.org) que unifica 4 proyectos núcleo (DuneUI, DuneUI Icons, ClearCut Studio y Looma One) con micro-demos interactivas, blog técnico y 0 KB de telemetría.",
+                "description": "Plataforma Boxode 3.0 para la división open-source que unifica DuneUI, DuneUI Icons, ClearCut Studio y Looma One bajo un estándar de ingeniería local-first.",
+                "description2": "Implementada con Next.js 16, TypeScript, Three.js y Tailwind CSS v4 con detección adaptativa de rendimiento de hardware y arquitectura modular.",
+                "summary": "Relanzamiento Boxode 3.0: hogar open-source para herramientas de desarrollo y aplicaciones local-first."
             },
             "project1": {
-                "title": "Dune UI",
-                "subtitle": "Biblioteca de componentes para TailwindCSS",
-                "year": "2025",
-                "problem": "Recrear patrones de interfaz desde cero en cada nuevo proyecto generaba fricción, código duplicado e inconsistencias en espaciado y accesibilidad.",
-                "decision": "Creé un sistema y catálogo de componentes modulares con Astro, React, TypeScript y TailwindCSS enfocado en diseño minimalista y reutilización directa.",
-                "result": "Biblioteca pública documentada (ui.fabianh.me) lista para acelerar el desarrollo de interfaces modernas. ~15 componentes publicados / 100% de consistencia en diseño y accesibilidad.",
-                "description": "Biblioteca de componentes para TailwindCSS enfocada en un diseño minimalista y moderno, creada para construir interfaces limpias y altamente eficientes.",
-                "description2": "Planificada y construida como sistema de diseño abierto para acelerar la entrega de productos digitales.",
-                "summary": "Biblioteca de componentes para TailwindCSS enfocada en un diseño minimalista y moderno, creada para construir interfaces limpias y altamente eficientes."
+                "title": "DuneUI",
+                "subtitle": "v2.0 · 600+ componentes Tailwind CSS v4 y 606 iconos SVG",
+                "year": "2026",
+                "problem": "Las librerías UI tradicionales añaden wrappers pesados en runtime, lock-in de dependencias y plantillas genéricas difíciles de personalizar al migrar a Tailwind CSS v4.",
+                "decision": "Reescribí DuneUI v2.0 desde cero con Astro, React 19 y Tailwind CSS v4 usando arquitectura modular sin runtime JS, banco de pruebas interactivo multi-viewport y catálogo SVG geométrico.",
+                "result": "Plataforma abierta (duneui.dev) con 600+ componentes en 60 categorías, 1,818 archivos SVG (606 iconos × 3 estilos), paridad Light/Dark y suite E2E con Playwright.",
+                "description": "Sistema open-source de 600+ componentes responsivos en 60 categorías para Tailwind CSS v4 y 606 iconos SVG geométricos sin dependencias en runtime.",
+                "description2": "Reescrita en su versión 2.0 sobre Astro y Tailwind CSS v4 con banco de pruebas en vivo, HTML semántico y pruebas automatizadas en Playwright.",
+                "summary": "Colección open-source v2.0 de 600+ componentes arquitectónicos para Tailwind CSS v4 y 606 iconos SVG sin runtime."
             }
         },
         "moreinfo": {

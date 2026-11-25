@@ -1,15 +1,17 @@
 ---
 title: "ClearCut Studio"
-subtitle: "Bilder mit KI bearbeiten"
-date: 2026-06-01
+subtitle: "Local-First-WASM-Bildsuite & BYOK-KI-Kreativstudio"
+date: 2026-11-19
 lang: "de"
 image: "/projects/ClearCutStudio.avif"
-description: "KI-gestützte Webanwendung, die Bildhintergründe sofort entfernt und deren Dateigrößen in modernen Formaten wie WebP und AVIF optimiert."
-description2: "Das Projekt wurde mit NextJS, TypeScript und Google Antigravity entwickelt. Es war ein Projekt, bei dem ich gelernt habe, wie man KI-Modelle in Webanwendungen integriert und wie man die Leistung und Benutzererfahrung beim Arbeiten mit hochwertigen Bildern optimiert."
+description: "100 % lokale Browser-Bildsuite (PWA) mit 7 WebAssembly-Tools, Offline-ONNX-Freistellung und integriertem Multi-Provider-BYOK-KI-Studio samt Google-Drive-Sync."
+description2: "Entwickelt mit Next.js 16, React 19, TypeScript, WebAssembly und Serwist PWA – vereint lokale KI-Freistellung, AVIF/WebP/MozJPEG-Komprimierung, EXIF-Bereinigung, Favicon-Generator, Farbverläufe, Seitenverhältnis-Canvas und lokales BYOK-KI-Studio."
 externalLink: "https://studio.fabianh.me"
-githubLink: "https://github.com/fabianhermar/clearcut-studio"
+githubLink: "https://github.com/FabianHermar/clearcut-studio"
 technologies:
-  - "NextJS"
+  - "Next.js 16"
   - "TypeScript"
-  - "Antigravity"
+  - "WebAssembly"
+  - "BYOK AI"
+  - "PWA"
 ---

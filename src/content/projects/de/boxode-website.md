@@ -1,16 +1,16 @@
 ---
-title: "Boxode Website"
-subtitle: "Komplette Neugestaltung der Website von Boxode"
-date: 2024-06-20
+title: "Boxode"
+subtitle: "Boxode 3.0 · Unabhängige Open-Source-Division & Ökosystem-Hub"
+date: 2026-11-23
 lang: "de"
 image: "/projects/Boxode.avif"
-description: "Vollständiges Redesign der Boxode-Website im Weltraum-Design, das visuelle Kreativität mit einer professionellen technologischen Identität verbindet."
-description2: "Bestimmte visuelle Komponenten des vorherigen Designs wurden beibehalten, aber diesmal wurde eine flüssigere und intuitivere Struktur angewendet, die aktuelle Interaktionselemente integriert, die den innovativen Charakter von Boxode besser widerspiegeln. Das Ergebnis war ein solider visueller Entwurf, der eine mutigere Vision der digitalen Zukunft der Marke widerspiegelt."
+description: "Boxode-3.0-Relaunch als unabhängige Open-Source-Software-Division, die DuneUI, DuneUI Icons, ClearCut Studio und Looma One unter einem Local-First-Standard vereint."
+description2: "Umgesetzt mit Next.js 16, React 19, TypeScript, Three.js, Framer Motion und Tailwind CSS v4 – inklusive interaktiver 3D-Orbitalgrafik, adaptiver Hardware-Performance-Skalierung, Ökosystem-Mikro-Demos, Tech-Blog und strengen Sicherheitsheadern."
 externalLink: "https://boxode.org"
 technologies:
-  - "NextJS"
-  - "React"
+  - "Next.js 16"
   - "TypeScript"
-  - "TailwindCSS"
+  - "Three.js"
+  - "Framer Motion"
+  - "Tailwind CSS v4"
 ---
-

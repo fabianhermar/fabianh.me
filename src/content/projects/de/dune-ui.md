@@ -1,18 +1,17 @@
 ---
-title: "Dune UI"
-subtitle: "Eine Bibliothek von TailwindCSS-Komponenten"
-date: 2025-03-01
+title: "DuneUI"
+subtitle: "v2.0 · 600+ Tailwind-CSS-v4-Komponenten & 606 SVG-Icons"
+date: 2026-11-18
 lang: "de"
-image: "/projects/DuneUI.webp"
-description: "TailwindCSS-Komponentenbibliothek mit Fokus auf minimalistischem und modernem Design, entwickelt für saubere und hocheffiziente Benutzeroberflächen."
-description2: "Heute ist DuneUI eine Bibliothek von mehr TailwindCSS-Komponenten, die jedoch stärker auf meinen Designstil ausgerichtet ist, der etwas minimalistischer und moderner wird, was viele Monate Arbeit und eine frühzeitige Planung erfordert hat. Daher habe ich mich aus der Motivation von mehreren Freunden, Lehrern und Bekannten entschieden, sie zu erstellen, die meinen Designstil mögen, und hier präsentiere ich DuneUI."
-externalLink: "https://duneui.com"
-githubLink: "https://github.com/fabianhermar/duneui"
+image: "/projects/DuneUI.avif"
+description: "Open-Source-v2.0-Sammlung mit 600+ responsiven UI-Komponenten in 60 Kategorien für Tailwind CSS v4 und 606 geometrischen SVG-Icons (1.818 Dateien in 3 Stilen) ohne Runtime-Lock-in."
+description2: "Von Grund auf neu aufgebaut mit Astro, React 19 und Tailwind CSS v4 auf modularer Zero-Runtime-Architektur, interaktiver Multi-Viewport-Workbench, Light/Dark-Parität und Playwright-E2E-Tests."
+externalLink: "https://duneui.dev"
+githubLink: "https://github.com/FabianHermar/DuneUI"
 technologies:
   - "Astro"
-  - "React"
-  - "JavaScript"
+  - "Tailwind CSS v4"
+  - "React 19"
   - "TypeScript"
-  - "TailwindCSS"
+  - "Playwright"
 ---
-
