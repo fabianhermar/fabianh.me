@@ -85,14 +85,14 @@
             },
             "project3": {
                 "title": "ClearCut Studio",
-                "subtitle": "Suite local-first de edición de imágenes WASM y estudio IA BYOK",
+                "subtitle": "Suite local y privada para imágenes, documentos y medios",
                 "year": "2026",
-                "problem": "Editar imágenes, remover fondos, limpiar metadatos EXIF o generar activos con IA suele exigir subir archivos privados a la nube y pagar múltiples suscripciones.",
-                "decision": "Construí una PWA en Next.js 16 y TypeScript con WebAssembly, inferencia ONNX local y un estudio IA multi-proveedor BYOK (Gemini, OpenAI, FLUX) con bóveda local y sincronización con Google Drive.",
-                "result": "7 herramientas activas (recorte, optimizador AVIF/WebP/MozJPEG, IA BYOK, EXIF, favicons, gradientes y lienzo) con 0 KB subidos y hasta ~90% menos peso.",
-                "description": "Suite creativa 100% local en el navegador con 7 herramientas de imagen vía WebAssembly, inferencia ONNX offline y estudio generativo IA BYOK con Google Drive.",
-                "description2": "Desarrollada con Next.js 16, React 19, TypeScript, WebAssembly y arquitectura PWA, priorizando privacidad absoluta y rendimiento en cliente.",
-                "summary": "Suite creativa local-first con 7 herramientas de edición de imágenes vía WebAssembly y estudio IA multi-proveedor BYOK."
+                "problem": "Estudiantes, diseñadores y desarrolladores saltan entre herramientas online fragmentadas que suben archivos privados a la nube, añaden marcas de agua, limitan el uso o bloquean funciones tras suscripciones.",
+                "decision": "Construí una sola PWA instalable en Next.js 16 y TypeScript donde las herramientas WebAssembly y ONNX locales se encadenan sin volver a subir archivos, más Latent, un estudio IA BYOK de imagen, video y audio, con un Studio Lab de 50 módulos (PDF, OCR, audio, diseño) en el roadmap.",
+                "result": "7 herramientas activas (recorte con IA, optimizador AVIF/WebP/MozJPEG, limpieza EXIF, ajuste de proporciones, gradientes, favicons y estudio BYOK): gratis, con modo offline, sin marcas de agua, 0 bytes subidos y hasta ~90% menos peso.",
+                "description": "Un único taller privado para estudiantes, diseñadores, desarrolladores y creadores. Imágenes, documentos y medios se procesan dentro de tu navegador: 0 bytes subidos, sin marcas de agua, sin muros de pago y con modo offline.",
+                "description2": "Una sola PWA instalable donde las herramientas se encadenan sin volver a subir archivos, construida con Next.js 16, WebAssembly y ONNX, con un Studio Lab de 50 módulos (PDF, OCR, audio y diseño) en camino.",
+                "summary": "Suite local y privada para imágenes, documentos y medios con 7 herramientas WebAssembly activas y estudio IA BYOK."
             },
             "project4": {
                 "title": "Boxode",

@@ -85,14 +85,14 @@
             },
             "project3": {
                 "title": "ClearCut Studio",
-                "subtitle": "Local-first WASM image suite & BYOK AI creative studio",
+                "subtitle": "Privacy-first local suite for images, documents & media",
                 "year": "2026",
-                "problem": "Editing images, removing backgrounds, stripping EXIF metadata, or generating AI assets usually requires uploading private files to the cloud and paying for fragmented tools.",
-                "decision": "Built an offline-capable Next.js 16 & TypeScript PWA powered by WebAssembly, on-device ONNX inference, and a multi-provider BYOK AI studio (Gemini, OpenAI, FLUX) with local vault & Google Drive sync.",
-                "result": "7 production tools (cutout editor, AVIF/WebP/MozJPEG optimizer, BYOK AI, EXIF, favicons, gradients, canvas) with 0 KB cloud uploads and up to ~90% smaller assets.",
-                "description": "100% local browser image suite with 7 WebAssembly tools, offline ONNX background removal, and an integrated multi-provider BYOK AI studio.",
-                "description2": "Built with Next.js 16, React 19, TypeScript, WebAssembly, and Serwist PWA architecture, prioritizing zero-egress privacy and client-side speed.",
-                "summary": "Local-first creative suite with 7 WebAssembly image tools and an integrated multi-provider BYOK AI studio."
+                "problem": "Students, designers and developers juggle fragmented online tools that upload private files to the cloud, add watermarks, cap usage or lock features behind subscriptions.",
+                "decision": "Built one installable Next.js 16 & TypeScript PWA where WebAssembly and on-device ONNX tools chain without re-uploading, plus Latent, a BYOK AI studio for image, video and audio, with a 50-module Studio Lab (PDF, OCR, audio, design) on the roadmap.",
+                "result": "7 live tools (AI cutout, AVIF/WebP/MozJPEG optimizer, EXIF stripper, aspect ratio fitter, gradient extractor, favicons, BYOK studio): free, offline-ready, no watermarks, 0 bytes uploaded and up to ~90% smaller assets.",
+                "description": "One private workbench for students, designers, developers and creators. Images, documents and media are processed inside your browser: 0 bytes uploaded, no watermarks, no paywalls, and it works offline.",
+                "description2": "A single installable PWA where tools chain without re-uploading, built on Next.js 16, WebAssembly and ONNX, with a 50-module Studio Lab covering PDF, OCR, audio and design on the way.",
+                "summary": "Privacy-first local suite for images, documents and media with 7 live WebAssembly tools and a BYOK AI studio."
             },
             "project4": {
                 "title": "Boxode",

@@ -1,12 +1,12 @@
 ---
 title: "ClearCut Studio"
-subtitle: "Local-first WASM image suite & BYOK AI creative studio"
+subtitle: "Privacy-first local suite for images, documents & media"
 date: 2026-11-19
 lang: "en"
 image: "/projects/ClearCutStudio.avif"
-description: "100% local browser image suite (PWA) featuring 7 WebAssembly editing tools, offline ONNX background removal, and an integrated multi-provider BYOK AI studio with Google Drive sync."
-description2: "Built with Next.js 16, React 19, TypeScript, WebAssembly, and Serwist PWA—unifying local AI cutouts, AVIF/WebP/MozJPEG compression, EXIF stripping, favicon generation, gradient extraction, aspect ratio framing, and a local-vault BYOK AI studio."
-externalLink: "https://studio.fabianh.me"
+description: "One private workbench for students, designers, developers and creators. Images, documents and media are processed inside your browser: 0 bytes uploaded, no watermarks, no paywalls, and it works offline."
+description2: "A single installable PWA where tools chain without re-uploading: optimize to AVIF/WebP, strip EXIF, fit aspect ratios, extract gradients, ship favicon bundles, cut out subjects with local AI, or create with Latent, a BYOK studio for image, video and audio. Built on Next.js 16, WebAssembly and ONNX, with a 50-module Studio Lab covering PDF, OCR, audio and design on the way."
+externalLink: "https://ccut.app"
 githubLink: "https://github.com/FabianHermar/clearcut-studio"
 technologies:
   - "Next.js 16"

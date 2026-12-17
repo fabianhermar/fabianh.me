@@ -85,14 +85,14 @@
             },
             "project3": {
                 "title": "ClearCut Studio",
-                "subtitle": "Local-First-WASM-Bildsuite & BYOK-KI-Kreativstudio",
+                "subtitle": "Datenschutzorientierte lokale Suite für Bilder, Dokumente & Medien",
                 "year": "2026",
-                "problem": "Bildbearbeitung, Freistellung, EXIF-Bereinigung oder KI-Generierung erfordern meist Cloud-Uploads privater Dateien und mehrere kostenpflichtige Abonnements.",
-                "decision": "Entwicklung einer offlinefähigen Next.js-16- und TypeScript-PWA mit WebAssembly, lokaler ONNX-Inferenz und BYOK-KI-Studio (Gemini, OpenAI, FLUX) samt lokalem Vault und Google-Drive-Sync.",
-                "result": "7 produktive Tools (Freisteller, AVIF/WebP/MozJPEG-Optimierer, BYOK-KI, EXIF, Favicons, Verläufe, Canvas) mit 0 KB Cloud-Uploads und bis zu ~90 % kleineren Dateien.",
-                "description": "100 % lokale Browser-Bildsuite mit 7 WebAssembly-Tools, Offline-ONNX-Freistellung und integriertem Multi-Provider-BYOK-KI-Studio.",
-                "description2": "Entwickelt mit Next.js 16, React 19, TypeScript, WebAssembly und PWA-Architektur mit Fokus auf Datenschutz und Performance.",
-                "summary": "Local-First-Kreativsuite mit 7 WebAssembly-Bildtools und integriertem BYOK-KI-Studio."
+                "problem": "Studierende, Designer und Entwickler wechseln zwischen zersplitterten Online-Tools, die private Dateien in die Cloud hochladen, Wasserzeichen setzen, die Nutzung begrenzen oder Funktionen hinter Abos sperren.",
+                "decision": "Eine installierbare Next.js-16- und TypeScript-PWA, in der lokale WebAssembly- und ONNX-Tools ohne erneuten Upload zusammenarbeiten, dazu Latent, ein BYOK-KI-Studio für Bild, Video und Audio, und ein Studio Lab mit 50 Modulen (PDF, OCR, Audio, Design) auf der Roadmap.",
+                "result": "7 aktive Tools (KI-Freistellung, AVIF/WebP/MozJPEG-Optimierer, EXIF-Bereinigung, Seitenverhältnis-Anpassung, Farbverläufe, Favicons, BYOK-Studio): kostenlos, offlinefähig, ohne Wasserzeichen, 0 Byte Upload und bis zu ~90 % kleinere Dateien.",
+                "description": "Eine private Werkbank für Studierende, Designer, Entwickler und Kreative. Bilder, Dokumente und Medien werden direkt im Browser verarbeitet: 0 Byte Upload, keine Wasserzeichen, keine Paywall, auch offline nutzbar.",
+                "description2": "Eine installierbare PWA, in der sich Tools ohne erneuten Upload verketten lassen, gebaut mit Next.js 16, WebAssembly und ONNX; das Studio Lab mit 50 Modulen (PDF, OCR, Audio, Design) folgt.",
+                "summary": "Datenschutzorientierte lokale Suite für Bilder, Dokumente und Medien mit 7 aktiven WebAssembly-Tools und BYOK-KI-Studio."
             },
             "project4": {
                 "title": "Boxode",

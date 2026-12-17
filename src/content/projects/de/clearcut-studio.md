@@ -1,12 +1,12 @@
 ---
 title: "ClearCut Studio"
-subtitle: "Local-First-WASM-Bildsuite & BYOK-KI-Kreativstudio"
+subtitle: "Datenschutzorientierte lokale Suite für Bilder, Dokumente & Medien"
 date: 2026-11-19
 lang: "de"
 image: "/projects/ClearCutStudio.avif"
-description: "100 % lokale Browser-Bildsuite (PWA) mit 7 WebAssembly-Tools, Offline-ONNX-Freistellung und integriertem Multi-Provider-BYOK-KI-Studio samt Google-Drive-Sync."
-description2: "Entwickelt mit Next.js 16, React 19, TypeScript, WebAssembly und Serwist PWA – vereint lokale KI-Freistellung, AVIF/WebP/MozJPEG-Komprimierung, EXIF-Bereinigung, Favicon-Generator, Farbverläufe, Seitenverhältnis-Canvas und lokales BYOK-KI-Studio."
-externalLink: "https://studio.fabianh.me"
+description: "Eine private Werkbank für Studierende, Designer, Entwickler und Kreative. Bilder, Dokumente und Medien werden direkt im Browser verarbeitet: 0 Byte Upload, keine Wasserzeichen, keine Paywall, auch offline nutzbar."
+description2: "Eine installierbare PWA, in der sich Tools ohne erneuten Upload verketten lassen: nach AVIF/WebP optimieren, EXIF entfernen, Seitenverhältnisse anpassen, Farbverläufe extrahieren, Favicon-Pakete erzeugen, Motive per lokaler KI freistellen oder mit Latent, dem BYOK-Studio für Bild, Video und Audio, kreativ arbeiten. Gebaut mit Next.js 16, WebAssembly und ONNX; das Studio Lab mit 50 Modulen (PDF, OCR, Audio, Design) folgt."
+externalLink: "https://ccut.app"
 githubLink: "https://github.com/FabianHermar/clearcut-studio"
 technologies:
   - "Next.js 16"
