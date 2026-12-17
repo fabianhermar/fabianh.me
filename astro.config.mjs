@@ -33,7 +33,7 @@ export default defineConfig({
         validateSecrets: true,
     },
 
-    serverIslands: true,
+    serverIslands: {},
 
     integrations: [react(), partytown(), sitemap(), mdx()],
 
