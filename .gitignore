@@ -18,11 +18,15 @@ build_log.txt
 .env
 .env.production
 .env.local
+.dev.vars
+.dev.vars.*
+
+# Cloudflare
+.cloudflare/
+.wrangler/
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
-
-.vercel

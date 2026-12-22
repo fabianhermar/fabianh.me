@@ -43,7 +43,7 @@ export const ui = {
 		'footer.style': 'Guía de estilo',
 		'footer.blog': 'Blog',
 		'footer.small':
-			'Desarrollado con <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> y <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Desplegado en <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a> y protegido con <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
+			'Desarrollado con <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> y <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Desplegado y protegido con <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
 	},
 	en: {
 		'nav.blog': 'Blog',
@@ -64,7 +64,7 @@ export const ui = {
 		'footer.style': 'Style guide',
 		'footer.blog': 'Blog',
 		'footer.small':
-			'Built with <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> and <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Deployed on <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a> and managed via <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
+			'Built with <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> and <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Deployed and managed via <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
 	},
 	de: {
 		'nav.blog': 'Blog',
@@ -85,7 +85,7 @@ export const ui = {
 		'footer.style': 'Stilhandbuch',
 		'footer.blog': 'Blog',
 		'footer.small':
-			'Entwickelt mit <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> und <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Bereitgestellt auf <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel</a> und verwaltet über <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
+			'Entwickelt mit <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> und <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>. Bereitgestellt und verwaltet über <a class="font-medium underline underline-offset-4 hover:text-[var(--accent)]" href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>.',
 	},
 } as const
 

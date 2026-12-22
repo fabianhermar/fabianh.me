@@ -10,5 +10,5 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react"
   },
-  "include": ["src", "/sw.js", "/main.js"]
+  "include": [".astro/types.d.ts", ".cloudflare/types/index.d.ts", "src", "cloudflare.config.ts", "/sw.js", "/main.js"]
 }

@@ -1,6 +1,6 @@
 import { defineConfig, envField } from 'astro/config'
+import cloudflare from '@astrojs/cloudflare'
 import react from '@astrojs/react'
-import vercel from '@astrojs/vercel'
 
 import partytown from '@astrojs/partytown'
 
@@ -19,9 +19,11 @@ export default defineConfig({
         checkOrigin: true,
     },
 
-    adapter: vercel({
-        webAnalytics: { enabled: true },
+    adapter: cloudflare({
+        imageService: 'compile',
     }),
+
+    session: false,
 
     env: {
         schema: {
