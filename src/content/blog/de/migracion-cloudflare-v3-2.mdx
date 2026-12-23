@@ -1,0 +1,75 @@
+---
+title: "v3.2.0: Warum ich fabianh.me nach über 16 Stunden Vercel-Ausfall zu Cloudflare Workers migriert habe"
+description: "Wie ein hoher Fast-Fluid-CPU-Verbrauch von Clearcut Studio mein gesamtes Vercel-Konto für über 16 Stunden lahmlegte, welche technischen Änderungen v3.2.0 auf Cloudflare Workers bringt und welche neuen Sicherheits-Header ergänzt wurden."
+pubDate: 2026-12-22
+lang: "de"
+image: "/blog/cloudflare-migration-v3-2.webp"
+author: "Fabian Herrera"
+category: "Infrastruktur"
+readTime: 5
+---
+
+# v3.2.0: Warum ich fabianh.me nach über 16 Stunden Vercel-Ausfall zu Cloudflare Workers migriert habe
+
+Manchmal entstehen die besten Architekturentscheidungen nicht in einem Planungsmeeting, sondern aus einem echten Ausfall in der Produktion. Mit **Version 3.2.0 von [fabianh.me](https://fabianh.me)** verlässt diese Website Vercel und läuft nun auf **Cloudflare Workers**.
+
+In diesem Beitrag erkläre ich transparent, was passiert ist, warum ich meine Projekte auf verschiedene Plattformen verteile und welche technischen sowie sicherheitsrelevanten Änderungen in diesem Update stecken.
+
+---
+
+## 1. Der Vorfall: Über 16 Stunden offline
+
+In meinem Vercel-Konto liefen mehrere Projekte gleichzeitig – darunter meine größte und ressourcenintensivste Anwendung: **Clearcut Studio**. Ein sehr hoher Verbrauch von **Fast Fluid CPU** durch Clearcut Studio erschöpfte das gemeinsame Kontingent des gesamten Kontos.
+
+Die Folge war ein sofortiger Dominoeffekt: **Alle anderen Anwendungen im selben Konto – einschließlich dieses Portfolios – fielen aus und waren nicht mehr erreichbar**. Der Ausfall dauerte **über 16 Stunden** und machte deutlich, wie riskant ein einzelnes gemeinsames Limit für alle Dienste ist.
+
+---
+
+## 2. Die Strategie: Plattformen diversifizieren und Stabilität zurückgewinnen
+
+Anstatt passiv auf den nächsten Abrechnungsmonat zu warten, migriere ich die Projekte Schritt für Schritt auf unabhängige Plattformen:
+
+- **Schrittweise Migration:** Alle Anwendungen – inklusive **Clearcut Studio** – werden auf Plattformen wie **Cloudflare**, **GitHub Pages** und **Netlify** umgezogen.
+- **Bewertung im nächsten Monat:** Sobald das Vercel-Kontingent im nächsten Monat zurückgesetzt wird, prüfe ich anhand realer Daten, ob eine Rückkehr zu Vercel für einzelne Projekte sinnvoll ist oder ob sie dauerhaft auf den neuen Plattformen bleiben.
+- **Saubere Konfiguration von Grund auf:** Der Umzug war die ideale Gelegenheit, Altlasten zu entfernen, das Deployment zu vereinfachen und die HTTP-Sicherheits-Header zu härten.
+
+---
+
+## 3. Technische Änderungen in v3.2.0
+
+### Cloudflare-Workers-Adapter & Konfiguration
+- **Adapter-Wechsel:** `@astrojs/vercel` wurde in `astro.config.mjs` durch `@astrojs/cloudflare` ersetzt, inklusive Bildoptimierung zur Build-Zeit (`imageService: 'compile'`).
+- **Typisierte Konfiguration (`cloudflare.config.ts`):** Einrichtung des Workers `fabianh-me` mit `compatibilityFlags: ['global_fetch_strictly_public']` und aktivierter Observability:
+  - **Logs** aktiviert.
+  - **Traces** aktiviert mit `headSamplingRate: 0.05`.
+  - **Issues**-Erkennung aktiviert.
+- **Vercel-Bereinigung:** `vercel.json` sowie verbleibende Referenzen in `Layout.astro`, `src/i18n/ui.ts`, `tsconfig.json` und `.gitignore` wurden entfernt.
+
+### Sauberes Deployment mit der `cf`-CLI
+- Die offizielle `cf`-CLI wurde zu `devDependencies` hinzugefügt.
+- Das `deploy`-Skript in `package.json` wurde angepasst:
+
+```bash
+bun run build && npx cf deploy --prebuilt
+```
+
+Durch `npx` läuft `cf` mit Node.js über das lokale Binary in `node_modules/.bin`, während `--prebuilt` die bereits von `astro build` erzeugten Dateien in `.cloudflare/output/v1/...` direkt ohne doppelten Build veröffentlicht.
+
+### Gehärtete Sicherheits-Header (`public/_headers`)
+Mit `public/_headers` wurden Sicherheits- und Caching-Header für alle Routen (`/*`) definiert:
+
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- Restriktive `Permissions-Policy` und `Content-Security-Policy`
+- Unveränderliches 1-Jahres-Caching (`Cache-Control: public, max-age=31536000, immutable`) für `/fonts/*`
+
+---
+
+## 4. Fazit
+
+Ein CPU-intensives Projekt im selben Kontingent wie das eigene Portfolio zu betreiben, schafft einen **Single Point of Failure**. Die Verteilung nach Anwendungsfall – statische Seiten auf GitHub Pages oder Netlify, hybride Apps auf Cloudflare Workers – sorgt für deutlich mehr Ausfallsicherheit.
+
+Schritt für Schritt läuft alles wieder stabil, sauberer konfiguriert als zuvor. Das vollständige technische Änderungsprotokoll findest du in der [CHANGELOG.md des Repositories](https://github.com/FabianHermar/fabianh.me/blob/main/CHANGELOG.md).

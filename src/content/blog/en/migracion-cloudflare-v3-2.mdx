@@ -1,0 +1,75 @@
+---
+title: "v3.2.0: Why I Migrated fabianh.me to Cloudflare Workers After a 16+ Hour Vercel Outage"
+description: "How a Fast Fluid CPU spike in Clearcut Studio took down my entire Vercel account for over 16 hours, the technical changes in v3.2.0 on Cloudflare Workers, and the new HTTP security headers."
+pubDate: 2026-12-22
+lang: "en"
+image: "/blog/cloudflare-migration-v3-2.webp"
+author: "Fabian Herrera"
+category: "Infrastructure"
+readTime: 5
+---
+
+# v3.2.0: Why I Migrated fabianh.me to Cloudflare Workers After a 16+ Hour Vercel Outage
+
+Sometimes the best architectural decisions don't come from a planning meeting—they come from a real production outage. With the release of **version 3.2.0 of [fabianh.me](https://fabianh.me)**, this site moves off Vercel and is now deployed on **Cloudflare Workers**.
+
+In this post, I'll share transparently what happened, why I decided to spread my projects across independent platforms, and the technical and security improvements included in this release.
+
+---
+
+## 1. The Incident: Over 16 Hours Offline
+
+Multiple projects lived under my single Vercel account, including my largest and most demanding app: **Clearcut Studio**. Heavy **Fast Fluid CPU** consumption from Clearcut Studio exhausted the shared account quota.
+
+The domino effect was immediate: **every other application on the same account—including this portfolio—went down and stopped responding**. The outage lasted **more than 16 hours**, exposing the risk of placing all services under a single shared limit.
+
+---
+
+## 2. The Strategy: Diversify Platforms and Rebuild Stability
+
+Instead of waiting passively for the billing cycle to reset, I started moving projects step by step to restore availability and isolate workloads:
+
+- **Progressive migration:** All applications, including **Clearcut Studio**, are being migrated to separate platforms such as **Cloudflare**, **GitHub Pages**, and **Netlify**.
+- **Re-evaluating next month:** Once the Vercel quota resets next month, I will evaluate with real metrics whether it makes sense to move any projects back to Vercel or keep them permanently on their new platforms.
+- **Cleaner configuration from the ground up:** I used the migration as an opportunity to clean up legacy settings, streamline the deployment pipeline, and harden HTTP security headers.
+
+---
+
+## 3. What Changed Technically in v3.2.0
+
+### Cloudflare Workers Adapter & Configuration
+- **Adapter swap:** Replaced `@astrojs/vercel` with `@astrojs/cloudflare` in `astro.config.mjs`, enabling compile-time image optimization (`imageService: 'compile'`).
+- **Typed configuration (`cloudflare.config.ts`):** Configured the `fabianh-me` Worker with `compatibilityFlags: ['global_fetch_strictly_public']` and built-in observability:
+  - **Logs** enabled.
+  - **Traces** enabled with `headSamplingRate: 0.05`.
+  - **Issues** tracking enabled.
+- **Vercel cleanup:** Removed `vercel.json` along with residual references in `Layout.astro`, `src/i18n/ui.ts`, `tsconfig.json`, and `.gitignore`.
+
+### Clean Deployment with `cf` CLI
+- Added the official `cf` CLI to `devDependencies`.
+- Updated the `deploy` script in `package.json` to:
+
+```bash
+bun run build && npx cf deploy --prebuilt
+```
+
+Using `npx` ensures `cf` runs on Node.js via the local `node_modules/.bin` binary, while `--prebuilt` deploys the existing `.cloudflare/output/v1/...` build output without compiling twice.
+
+### Hardened Security Headers (`public/_headers`)
+Added a dedicated `public/_headers` file with baseline security and caching headers across all routes (`/*`):
+
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- Restrictive `Permissions-Policy` and `Content-Security-Policy`
+- 1-year immutable cache (`Cache-Control: public, max-age=31536000, immutable`) for `/fonts/*`
+
+---
+
+## 4. Lesson Learned
+
+Hosting a high-CPU application under the same account quota as your personal portfolio and side projects creates a **single point of failure**. Splitting projects across platforms that fit their workload—static sites on GitHub Pages or Netlify, hybrid apps on Cloudflare Workers—adds resilience and ensures a spike in one app won't take everything else down.
+
+Everything is steadily coming back online, cleaner and better configured than before. You can read the full technical changelog in the [repository's CHANGELOG.md](https://github.com/FabianHermar/fabianh.me/blob/main/CHANGELOG.md).
