@@ -8,7 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "bun run build && cf deploy --prebuilt",
+    "deploy": "bun run build && npx cf deploy --prebuilt",
     "astro": "astro",
     "lint": "eslint --ext .astro,.ts,.js,.tsx .",
     "lint:fix": "eslint --ext .astro,.ts,.js,.tsx . --fix",
